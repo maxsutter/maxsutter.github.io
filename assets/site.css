@@ -207,14 +207,11 @@ h1 em { display: inline-block; }
 .testimonials .section-title { max-width: 850px; }
 .testimonial-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 64px; margin-top: 55px; }
 .testimonial-card { position: relative; display: flex; flex-direction: column; min-width: 0; }
-.testimonial-lead { grid-column: 1 / -1; }
-.testimonial-lead blockquote { max-width: 60ch; }
-.testimonial-card + .testimonial-card::before { content: ''; position: absolute; inset-block: 0; left: -32px; width: 1px; background: #c5bdaf; }
-.testimonial-lead + .testimonial-card::before { content: none; }
+.testimonial-card:nth-child(even)::before { content: ''; position: absolute; inset-block: 0; left: -32px; width: 1px; background: #c5bdaf; }
 .testimonial-card blockquote { margin-bottom: 30px; font-family: var(--serif); font-size: 25px; line-height: 1.4; letter-spacing: -.02em; }
 .testimonial-card blockquote::before { content: '“'; display: block; height: 42px; margin-bottom: 10px; color: var(--accent); font-size: 67px; line-height: 1; }
 .testimonial-person { display: flex; align-items: center; gap: 14px; margin-top: auto; }
-.testimonial-person img { width: 44px; height: 44px; flex-shrink: 0; object-fit: cover; border-radius: 50%; }
+.testimonial-person img { width: 56px; height: 56px; flex-shrink: 0; object-fit: cover; border-radius: 50%; }
 .testimonial-person p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
 .testimonial-person cite { display: block; margin-bottom: 4px; color: var(--ink); font-size: 15px; font-weight: 750; font-style: normal; }
 
@@ -314,7 +311,7 @@ details[open] .faq-icon .minus { display: block; }
   .logos img { max-width: 95px; max-height: 25px; }
   .logos img:first-child { max-width: 80px; }
   .testimonial-list { column-gap: 44px; }
-  .testimonial-card + .testimonial-card::before { left: -22px; }
+  .testimonial-card:nth-child(even)::before { left: -22px; }
   .testimonial-card blockquote { font-size: 22px; }
   .faq-grid, .depth { gap: 55px; }
 }
@@ -361,10 +358,11 @@ details[open] .faq-icon .minus { display: block; }
   .depth { gap: 40px; }
   .testimonial-list { grid-template-columns: 1fr; gap: 32px; }
   .testimonial-card { display: grid; grid-template-columns: 1fr 220px; gap: 40px; padding: 30px 0 0; border-top: 1px solid #c5bdaf; }
-  .testimonial-card + .testimonial-card::before { display: none; }
+  .testimonial-card:nth-child(even)::before { display: none; }
   .testimonial-card blockquote { margin: 0; }
   .testimonial-card blockquote::before { display: none; }
   .testimonial-person { margin: 0; align-self: center; }
+  .testimonial-person img { width: 44px; height: 44px; }
   .contact-grid { gap: 45px; }
   .partnership-intro { gap: 40px; }
   .package-card > header, .package-option { padding-inline: 22px; }
